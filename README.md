@@ -11,12 +11,21 @@ A centralized, responsive web platform for developers to organize, search, and m
 
 ## Features
 
+- **Store Code Snippets:** Easily add, archive, and maintain reusable code snippets in one centralized vault.
+- **Validate Mandatory Fields:** Built-in validation checks on required fields to prevent incomplete submissions.
+- **Display Validation Messages:** Clear, real-time alert messages guiding users through form corrections.
+- **Programming Language Categorization:** Clean categorization supporting Python, JavaScript, C++, HTML/CSS, and more.
+- **Tag-Based Organization:** Add and filter custom tags to organize snippets by libraries, topics, or projects.
+- **Search Capabilities:**
+  - **Search by Keyword:** Fast querying across snippet titles and descriptions.
+  - **Search by Programming Language:** Instantly filter snippets specific to any language.
+  - **Search by Tags:** Pull all snippets associated with specific tags.
+- **View Snippet Details:** Dedicated snippet detail view for quick inspection, metadata review, and syntax review.
+- **Copy / Re-use Code Snippets:** Easy workflow to copy and re-use code directly into your development environment.
+- **Edit & Delete Snippets:** Full control to update or delete code snippets anytime.
 - **User Authentication:** Secure registration and login flow utilizing hashed credentials (`Werkzeug`).
-- **Snippet Management (CRUD):** Create, view, edit, and delete code snippets with syntax tagging and language metadata.
-- **Categorization & Filtering:** Browse snippets grouped by language (Python, JavaScript, C++, HTML/CSS, etc.) or custom user tags.
-- **Search Engine:** Fast keyword search across snippet titles, tags, and descriptions.
-- **Personalized Dashboard:** Clean overview displaying snippet counts, recent additions, and categorized collections.
-- **Responsive Interface:** Custom stylesheet with a clean developer-centric layout and sidebar navigation.
+- **Personalized Dashboard:** Clean overview displaying snippet metrics, recent additions, and categorized collections.
+- **Responsive Interface:** Modern developer-centric UI with custom styling and sidebar navigation.
 
 ---
 
