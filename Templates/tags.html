@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Tags - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+{% include "sidebar.html" %}
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / Tags
+            </div>
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('search_snippets') }}"
+                        style="display: flex; align-items: center; flex: 1;">
+
+                        <input
+                            type="text"
+                            name="q"
+                            placeholder="Search snippets..."
+                            autocomplete="off"
+                        >
+
+                        <kbd>Ctrl K</kbd>
+
+                    </form>
+
+                </div>
+
+                <button class="notification">
+                    ♢
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="small-label">
+                        ORGANIZE
+                    </div>
+
+                    <h1>
+                        Tags
+                    </h1>
+
+                    <p class="subtitle">
+                        Browse your snippets by tags and topics.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if tags %}
+
+                <div class="tag-grid">
+
+                    {% for tag in tags %}
+
+                        <a
+                            href="{{ url_for('search_snippets', q=tag['name']) }}"
+                            class="tag-card">
+
+                            <div class="tag-card-icon">
+                                #
+                            </div>
+
+                            <div class="tag-card-info">
+
+                                <h2>
+                                    {{ tag['name'] }}
+                                </h2>
+
+                                <p>
+                                    {{ tag['count'] }}
+                                    snippet{% if tag['count'] != 1 %}s{% endif %}
+                                </p>
+
+                            </div>
+
+                            <div class="tag-card-arrow">
+                                →
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="search-empty">
+
+                    <div class="search-empty-icon">
+                        #
+                    </div>
+
+                    <h2>
+                        No tags yet
+                    </h2>
+
+                    <p>
+                        Add tags to your snippets to start organizing
+                        your code by topic.
+                    </p>
+
+                    <a
+                        href="{{ url_for('add_snippet') }}"
+                        class="primary-button">
+
+                        + Add New Snippet
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

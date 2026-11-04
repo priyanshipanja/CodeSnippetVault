@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Add Snippet - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+    {% include "sidebar.html" %}
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / Add Snippet
+            </div>
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        placeholder="Search snippets..."
+                    >
+
+                    <kbd>Ctrl K</kbd>
+
+                </div>
+
+                <button class="notification">
+                    ♢
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="small-label">
+                        SNIPPET LIBRARY
+                    </div>
+
+                    <h1>
+                        Add a new snippet
+                    </h1>
+
+                    <p class="subtitle">
+                        Save a reusable piece of code to your personal library.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= FORM ================= -->
+
+            <div class="snippet-form-panel">
+
+
+                <div class="snippet-form-header">
+
+                    <div>
+
+                        <h2>
+                            Snippet details
+                        </h2>
+
+                        <p>
+                            Give your snippet enough information to find it later.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                {% if message %}
+
+                <div class="snippet-error">
+                    {{ message }}
+                </div>
+
+                {% endif %}
+
+
+                <form method="POST"
+                      class="snippet-form">
+
+
+                    <!-- TITLE -->
+
+                    <div class="form-group">
+
+                        <label for="title">
+                            Title <span>*</span>
+                        </label>
+
+                        <input
+                            type="text"
+                            id="title"
+                            name="title"
+                            placeholder="Example: Flask Login Route"
+                            required
+                        >
+
+                    </div>
+
+
+                    <!-- LANGUAGE -->
+
+                    <div class="form-group">
+
+                        <label for="language">
+                            Programming Language <span>*</span>
+                        </label>
+
+                        <select
+                            id="language"
+                            name="language"
+                            required
+                        >
+
+                            <option value="">
+                                Select a language
+                            </option>
+
+                            <option value="Python">
+                                Python
+                            </option>
+
+                            <option value="JavaScript">
+                                JavaScript
+                            </option>
+
+                            <option value="Java">
+                                Java
+                            </option>
+
+                            <option value="C++">
+                                C++
+                            </option>
+
+                            <option value="C">
+                                C
+                            </option>
+
+                            <option value="HTML">
+                                HTML
+                            </option>
+
+                            <option value="CSS">
+                                CSS
+                            </option>
+
+                            <option value="SQL">
+                                SQL
+                            </option>
+
+                            <option value="PHP">
+                                PHP
+                            </option>
+
+                            <option value="Other">
+                                Other
+                            </option>
+
+                        </select>
+
+                    </div>
+
+
+                    <!-- TAGS -->
+
+                    <div class="form-group">
+
+                        <label for="tags">
+                            Tags
+                        </label>
+
+                        <input
+                            type="text"
+                            id="tags"
+                            name="tags"
+                            placeholder="Example: flask, authentication, backend"
+                        >
+
+                        <small class="form-help">
+                            Separate multiple tags with commas.
+                        </small>
+
+                    </div>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <div class="form-group">
+
+                        <label for="description">
+                            Description
+                        </label>
+
+                        <textarea
+                            id="description"
+                            name="description"
+                            rows="4"
+                            placeholder="Briefly describe what this snippet does..."
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- SOURCE CODE -->
+
+                    <div class="form-group">
+
+                        <label for="code">
+                            Source Code <span>*</span>
+                        </label>
+
+                        <textarea
+                            id="code"
+                            name="code"
+                            rows="14"
+                            class="code-input"
+                            placeholder="Paste your code here..."
+                            required
+                        ></textarea>
+
+                    </div>
+
+
+                    <!-- BUTTONS -->
+
+                    <div class="form-actions">
+
+                        <a href="{{ url_for('dashboard') }}"
+                           class="cancel-button">
+
+                            Cancel
+
+                        </a>
+
+                        <button
+                            type="submit"
+                            class="primary-button"
+                        >
+
+                            Save Snippet
+
+                        </button>
+
+                    </div>
+
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

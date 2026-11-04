@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Languages - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+{% include "sidebar.html" %}
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / Languages
+            </div>
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('search_snippets') }}"
+                        style="display: flex; align-items: center; flex: 1;">
+
+                        <input
+                            type="text"
+                            name="q"
+                            placeholder="Search snippets..."
+                            autocomplete="off"
+                        >
+
+                        <kbd>Ctrl K</kbd>
+
+                    </form>
+
+                </div>
+
+                <button class="notification">
+                    ♢
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="small-label">
+                        ORGANIZE
+                    </div>
+
+                    <h1>
+                        Languages
+                    </h1>
+
+                    <p class="subtitle">
+                        Browse your snippets by programming language.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            {% if languages %}
+
+                <div class="language-grid">
+
+                    {% for language in languages %}
+
+                        <a
+                            href="{{ url_for('search_snippets', q=language['language']) }}"
+                            class="language-card">
+
+                            <div class="language-card-icon">
+                                &lt;/&gt;
+                            </div>
+
+                            <div class="language-card-info">
+
+                                <h2>
+                                    {{ language['language'] }}
+                                </h2>
+
+                                <p>
+                                    {{ language['snippet_count'] }}
+                                    snippet{% if language['snippet_count'] != 1 %}s{% endif %}
+                                </p>
+
+                            </div>
+
+                            <div class="language-card-arrow">
+                                →
+                            </div>
+
+                        </a>
+
+                    {% endfor %}
+
+                </div>
+
+            {% else %}
+
+                <div class="search-empty">
+
+                    <div class="search-empty-icon">
+                        &lt;/&gt;
+                    </div>
+
+                    <h2>
+                        No languages yet
+                    </h2>
+
+                    <p>
+                        Add your first snippet to start organizing
+                        your code by programming language.
+                    </p>
+
+                    <a
+                        href="{{ url_for('add_snippet') }}"
+                        class="primary-button">
+
+                        + Add New Snippet
+
+                    </a>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

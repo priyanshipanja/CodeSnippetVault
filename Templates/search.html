@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Search Snippets - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    <!-- ================= SIDEBAR ================= -->
+
+{% include "sidebar.html" %}
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / Search
+            </div>
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('search_snippets') }}"
+                        style="display: flex; align-items: center; flex: 1;">
+
+                        <input
+                            type="text"
+                            name="q"
+                            value="{{ query }}"
+                            placeholder="Search snippets..."
+                            autocomplete="off"
+                        >
+
+                        <kbd>Ctrl K</kbd>
+
+                    </form>
+
+                </div>
+
+                <button class="notification">
+                    ♢
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- ================= CONTENT ================= -->
+
+        <div class="content">
+
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="small-label">
+                        SNIPPET LIBRARY
+                    </div>
+
+                    <h1>
+                        Search snippets
+                    </h1>
+
+                    <p class="subtitle">
+                        Find snippets by title, language, tags, description, or code.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ================= SEARCH FORM ================= -->
+
+            <div class="search-panel">
+
+                <form
+                    method="GET"
+                    action="{{ url_for('search_snippets') }}"
+                    class="search-form">
+
+                    <input
+                        type="text"
+                        name="q"
+                        value="{{ query }}"
+                        placeholder="Search for a keyword, language, or tag..."
+                        autocomplete="off"
+                        autofocus
+                    >
+
+                    <button
+                        type="submit"
+                        class="primary-button">
+
+                        Search
+
+                    </button>
+
+                </form>
+
+            </div>
+
+
+            {% if query %}
+
+                {% if snippets %}
+
+                    <div class="search-results-header">
+
+                        <div>
+
+                            <h2>
+                                Search results
+                            </h2>
+
+                            <p>
+                                {{ snippets|length }} result{% if snippets|length != 1 %}s{% endif %}
+                                found for "<strong>{{ query }}</strong>"
+                            </p>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="snippet-form-panel search-results-panel">
+
+                        <div class="all-snippets-list">
+
+                            {% for snippet in snippets %}
+
+                                <div class="all-snippet-card">
+
+                                    <div class="all-snippet-icon">
+                                        &lt;/&gt;
+                                    </div>
+
+
+                                    <div class="all-snippet-content">
+
+                                        <h3>
+                                            {{ snippet["title"] }}
+                                        </h3>
+
+
+                                        <div class="snippet-meta">
+
+                                            <span class="language-badge">
+                                                {{ snippet["language"] }}
+                                            </span>
+
+                                            {% if snippet["tags"] %}
+
+                                                <span>
+                                                    ·
+                                                    {{ snippet["tags"] }}
+                                                </span>
+
+                                            {% endif %}
+
+                                        </div>
+
+
+                                        {% if snippet["description"] %}
+
+                                            <p>
+                                                {{ snippet["description"] }}
+                                            </p>
+
+                                        {% endif %}
+
+                                    </div>
+
+
+                                    <div class="snippet-actions">
+
+                                        <a
+                                            href="{{ url_for('view_snippet', snippet_id=snippet['id']) }}"
+                                            class="snippet-action-button">
+
+                                            View
+
+                                        </a>
+
+
+                                        <a
+                                            href="{{ url_for('edit_snippet', snippet_id=snippet['id']) }}"
+                                            class="snippet-action-button">
+
+                                            Edit
+
+                                        </a>
+
+                                    </div>
+
+                                </div>
+
+                            {% endfor %}
+
+                        </div>
+
+                    </div>
+
+                {% else %}
+
+                    <div class="search-empty">
+
+                        <div class="search-empty-icon">
+                            ⌕
+                        </div>
+
+                        <h2>
+                            No snippets found
+                        </h2>
+
+                        <p>
+                            We couldn't find any snippets matching
+                            "<strong>{{ query }}</strong>".
+                        </p>
+
+                        <p>
+                            Try another keyword, language, or tag.
+                        </p>
+
+                        <a
+                            href="{{ url_for('add_snippet') }}"
+                            class="primary-button">
+
+                            + Add New Snippet
+
+                        </a>
+
+                    </div>
+
+                {% endif %}
+
+            {% else %}
+
+                <div class="search-empty">
+
+                    <div class="search-empty-icon">
+                        ⌕
+                    </div>
+
+                    <h2>
+                        Search your snippet library
+                    </h2>
+
+                    <p>
+                        Enter a keyword, programming language, or tag above
+                        to find your saved snippets.
+                    </p>
+
+                </div>
+
+            {% endif %}
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

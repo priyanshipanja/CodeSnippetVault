@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Register - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body class="auth-page">
+
+    <div class="auth-container">
+
+        <div class="auth-logo">
+            &lt;/&gt;
+        </div>
+
+        <h1>Code Snippet Vault</h1>
+
+        <p class="auth-subtitle">
+            Create your developer workspace
+        </p>
+
+
+        <div class="auth-card">
+
+            <h2>Create account</h2>
+
+            <p class="auth-description">
+                Start organizing your reusable code.
+            </p>
+
+
+            {% if message %}
+
+            <div class="error-message">
+                {{ message }}
+            </div>
+
+            {% endif %}
+
+
+            <form method="POST">
+
+                <label>Full Name</label>
+
+                <input
+                    type="text"
+                    name="name"
+                    placeholder="Enter your name"
+                    required
+                >
+
+
+                <label>Email</label>
+
+                <input
+                    type="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                >
+
+
+                <label>Password</label>
+
+                <input
+                    type="password"
+                    name="password"
+                    placeholder="Create a password"
+                    required
+                >
+
+
+                <label>Confirm Password</label>
+
+                <input
+                    type="password"
+                    name="confirm_password"
+                    placeholder="Confirm your password"
+                    required
+                >
+
+
+                <button type="submit"
+                        class="auth-button">
+
+                    Create Account
+
+                </button>
+
+            </form>
+
+
+            <p class="auth-footer">
+
+                Already have an account?
+
+                <a href="{{ url_for('login') }}">
+                    Login
+                </a>
+
+            </p>
+
+        </div>
+
+
+        <p class="auth-bottom">
+            Your personal developer workspace
+        </p>
+
+    </div>
+
+</body>
+
+</html>

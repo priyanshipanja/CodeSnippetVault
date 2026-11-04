@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>{{ snippet["title"] }} - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+
+    <!-- SIDEBAR -->
+
+ {% include "sidebar.html" %}
+
+
+    <!-- MAIN -->
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / All Snippets / View
+            </div>
+
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <input
+                        type="text"
+                        placeholder="Search snippets..."
+                    >
+
+                    <kbd>Ctrl K</kbd>
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="notification">
+
+                    ♢
+
+                </button>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENT -->
+
+        <section class="content">
+
+
+            <!-- BACK LINK -->
+
+            <a
+                href="{{ url_for('all_snippets') }}"
+                class="snippet-back-link">
+
+                ← Back to all snippets
+
+            </a>
+
+
+            <!-- SNIPPET HEADER -->
+
+            <div class="snippet-detail-header">
+
+                <div>
+
+                    <p class="small-label">
+                        SNIPPET DETAILS
+                    </p>
+
+
+                    <h1>
+                        {{ snippet["title"] }}
+                    </h1>
+
+
+                    <div class="snippet-detail-meta">
+
+                        <span class="language-badge">
+                            {{ snippet["language"] }}
+                        </span>
+
+
+                        {% if snippet["tags"] %}
+
+                            <span>
+                                {{ snippet["tags"] }}
+                            </span>
+
+                        {% endif %}
+
+                    </div>
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('all_snippets') }}"
+                    class="secondary-button">
+
+                    Back
+
+                </a>
+
+            </div>
+
+
+            <!-- DESCRIPTION -->
+
+            {% if snippet["description"] %}
+
+                <div class="panel snippet-description-panel">
+
+                    <div class="panel-header">
+
+                        <div>
+
+                            <h2>
+                                Description
+                            </h2>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="snippet-description">
+
+                        <p>
+                            {{ snippet["description"] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+            {% endif %}
+
+
+            <!-- SOURCE CODE -->
+
+            <div class="panel snippet-code-panel">
+
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>
+                            Source code
+                        </h2>
+
+                        <p>
+                            {{ snippet["language"] }}
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <div class="code-container">
+
+                    <pre><code>{{ snippet["code"] }}</code></pre>
+
+                </div>
+
+            </div>
+
+
+        </section>
+
+    </main>
+
+</div>
+
+
+</body>
+
+</html>

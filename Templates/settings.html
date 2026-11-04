@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Settings - Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="app">
+
+    {% include "sidebar.html" %}
+
+
+    <main class="main">
+
+
+        <!-- TOP BAR -->
+
+        <div class="topbar">
+
+            <div class="breadcrumb">
+                Workspace / Settings
+            </div>
+
+            <div class="top-actions">
+
+                <div class="global-search">
+
+                    <span>⌕</span>
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('search_snippets') }}"
+                        style="display: flex; align-items: center; flex: 1;">
+
+                        <input
+                            type="text"
+                            name="q"
+                            placeholder="Search snippets..."
+                            autocomplete="off">
+
+                        <kbd>Ctrl K</kbd>
+
+                    </form>
+
+                </div>
+
+                <button class="notification">
+                    ♢
+                </button>
+
+            </div>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <div class="content">
+
+
+            <div class="welcome-row">
+
+                <div>
+
+                    <div class="small-label">
+                        ACCOUNT
+                    </div>
+
+                    <h1>
+                        Settings
+                    </h1>
+
+                    <p class="subtitle">
+                        Manage your Code Snippet Vault account.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACCOUNT SETTINGS -->
+
+            <div class="settings-panel">
+
+                <div class="settings-header">
+
+                    <h2>
+                        Account
+                    </h2>
+
+                    <p>
+                        Your current account information.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <div class="settings-label">
+
+                        <strong>
+                            Name
+                        </strong>
+
+                        <span>
+                            Your account name
+                        </span>
+
+                    </div>
+
+                    <div class="settings-value">
+
+                        {{ user_name }}
+
+                    </div>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <div class="settings-label">
+
+                        <strong>
+                            Account type
+                        </strong>
+
+                        <span>
+                            Current user role
+                        </span>
+
+                    </div>
+
+                    <div class="settings-value">
+
+                        Snippet Manager
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- APPLICATION SETTINGS -->
+
+            <div class="settings-panel">
+
+                <div class="settings-header">
+
+                    <h2>
+                        Application
+                    </h2>
+
+                    <p>
+                        Code Snippet Vault preferences.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <div class="settings-label">
+
+                        <strong>
+                            Repository
+                        </strong>
+
+                        <span>
+                            Your snippets are stored in your personal repository.
+                        </span>
+
+                    </div>
+
+                    <div class="settings-value">
+                        SQLite
+                    </div>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <div class="settings-label">
+
+                        <strong>
+                            Theme
+                        </strong>
+
+                        <span>
+                            Current application appearance
+                        </span>
+
+                    </div>
+
+                    <div class="settings-value">
+                        Default
+                    </div>
+
+                </div>
+
+
+            </div>
+
+
+            <!-- LOGOUT -->
+
+            <div class="settings-panel">
+
+                <div class="settings-header">
+
+                    <h2>
+                        Session
+                    </h2>
+
+                    <p>
+                        Manage your current session.
+                    </p>
+
+                </div>
+
+
+                <div class="settings-row">
+
+                    <div class="settings-label">
+
+                        <strong>
+                            Log out
+                        </strong>
+
+                        <span>
+                            Sign out of your Code Snippet Vault account.
+                        </span>
+
+                    </div>
+
+                    <a
+                        href="{{ url_for('logout') }}"
+                        class="settings-logout-button">
+
+                        Logout
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </main>
+
+</div>
+
+</body>
+
+</html>

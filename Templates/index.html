@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Code Snippet Vault</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+
+<body>
+
+
+<div class="app">
+
+
+    <!-- ================================
+         SIDEBAR
+    ================================= -->
+
+    {% include "sidebar.html" %}
+
+
+    <!-- ================================
+         MAIN AREA
+    ================================= -->
+
+    <main class="main">
+
+
+        <!-- ================================
+             TOP BAR
+        ================================= -->
+
+        <header class="topbar">
+
+
+            <div class="breadcrumb">
+
+                Workspace / Dashboard
+
+            </div>
+
+
+            <div class="top-actions">
+
+
+                <div class="global-search">
+
+
+                    <span>
+                        ⌕
+                    </span>
+
+
+                    <form
+                        method="GET"
+                        action="{{ url_for('search_snippets') }}"
+                        style="display: flex; align-items: center; flex: 1;">
+
+                        <input
+                            type="text"
+                            name="q"
+                            placeholder="Search snippets..."
+                            autocomplete="off"
+                        >
+
+
+                        <kbd>
+                            Ctrl K
+                        </kbd>
+
+
+                    </form>
+
+
+                </div>
+
+
+                <button
+                    type="button"
+                    class="notification">
+
+                    ♢
+
+                </button>
+
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- ================================
+             CONTENT
+        ================================= -->
+
+        <section class="content">
+
+
+
+            <!-- ================================
+                 WELCOME
+            ================================= -->
+
+            <div class="welcome-row">
+
+
+                <div>
+
+
+                    <p class="small-label">
+
+                        YOUR WORKSPACE
+
+                    </p>
+
+
+                    <h1>
+
+                        Good afternoon, {{ user_name }}.
+
+                    </h1>
+
+
+                    <p class="subtitle">
+
+                        Keep your useful code organized and ready to reuse.
+
+                    </p>
+
+
+                </div>
+
+
+                <a
+                    href="{{ url_for('add_snippet') }}"
+                    class="primary-button">
+
+                    + New Snippet
+
+                </a>
+
+
+            </div>
+
+
+
+            <!-- ================================
+                 STATISTICS
+            ================================= -->
+
+            <div class="stats">
+
+
+                <!-- TOTAL SNIPPETS -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-top">
+
+
+                        <span>
+
+                            Total snippets
+
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            ▣
+
+                        </span>
+
+
+                    </div>
+
+
+                    <strong>
+
+                        {{ total_snippets }}
+
+                    </strong>
+
+
+                    <small>
+
+                        Your complete collection
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- LANGUAGES -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-top">
+
+
+                        <span>
+
+                            Languages
+
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            ◇
+
+                        </span>
+
+
+                    </div>
+
+
+                    <strong>
+
+                        {{ total_languages }}
+
+                    </strong>
+
+
+                    <small>
+
+                        Programming languages
+
+                    </small>
+
+
+                </div>
+
+
+
+                <!-- TAGS -->
+
+                <div class="stat-card">
+
+
+                    <div class="stat-top">
+
+
+                        <span>
+
+                            Tags
+
+                        </span>
+
+
+                        <span class="stat-icon">
+
+                            #
+
+                        </span>
+
+
+                    </div>
+
+
+                    <strong>
+
+                        {{ total_tags }}
+
+                    </strong>
+
+
+                    <small>
+
+                        Ways to organize
+
+                    </small>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================
+                 RECENT SNIPPETS + QUICK ACTIONS
+            ================================= -->
+
+            <div class="section-grid">
+
+
+
+                <!-- ================================
+                     RECENT SNIPPETS
+                ================================= -->
+
+                <div class="panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div>
+
+
+                            <h2>
+
+                                Recent snippets
+
+                            </h2>
+
+
+                            <p>
+
+                                Your latest saved code
+
+                            </p>
+
+
+                        </div>
+
+
+                        <a
+                            href="{{ url_for('all_snippets') }}">
+
+                            View all →
+
+                        </a>
+
+
+                    </div>
+
+
+
+                    <!-- SNIPPET LIST -->
+
+                    <div class="snippet-list">
+
+
+                        {% if recent_snippets %}
+
+
+                            {% for snippet in recent_snippets %}
+
+
+                                <a
+                                    href="{{ url_for('view_snippet', snippet_id=snippet['id']) }}"
+                                    class="snippet-item">
+
+
+                                    <div class="snippet-item-icon">
+
+                                        &lt;/&gt;
+
+                                    </div>
+
+
+                                    <div class="snippet-item-content">
+
+
+                                        <strong>
+
+                                            {{ snippet["title"] }}
+
+                                        </strong>
+
+
+                                        <span>
+
+                                            {{ snippet["language"] }}
+
+
+                                            {% if snippet["tags"] %}
+
+                                                · {{ snippet["tags"] }}
+
+                                            {% endif %}
+
+                                        </span>
+
+
+                                    </div>
+
+
+                                    <div class="snippet-item-arrow">
+
+                                        →
+
+                                    </div>
+
+
+                                </a>
+
+
+                            {% endfor %}
+
+
+                        {% else %}
+
+
+                            <!-- EMPTY STATE -->
+
+                            <div class="empty-state">
+
+
+                                <div class="empty-icon">
+
+                                    &lt;/&gt;
+
+                                </div>
+
+
+                                <h3>
+
+                                    No snippets yet
+
+                                </h3>
+
+
+                                <p>
+
+                                    Your saved snippets will appear here.
+
+                                </p>
+
+
+                                <a
+                                    href="{{ url_for('add_snippet') }}"
+                                    class="secondary-button">
+
+                                    Create your first snippet
+
+                                </a>
+
+
+                            </div>
+
+
+                        {% endif %}
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- ================================
+                     QUICK ACTIONS
+                ================================= -->
+
+                <div class="panel quick-panel">
+
+
+                    <div class="panel-header">
+
+
+                        <div>
+
+
+                            <h2>
+
+                                Quick actions
+
+                            </h2>
+
+
+                            <p>
+
+                                Jump right in
+
+                            </p>
+
+
+                        </div>
+
+
+                    </div>
+
+
+
+                    <!-- ADD SNIPPET -->
+
+                    <a
+                        href="{{ url_for('add_snippet') }}"
+                        class="quick-action">
+
+
+                        <div class="quick-icon purple">
+
+                            +
+
+                        </div>
+
+
+                        <div>
+
+
+                            <strong>
+
+                                Add a snippet
+
+                            </strong>
+
+
+                            <span>
+
+                                Save reusable code
+
+                            </span>
+
+
+                        </div>
+
+
+                        <b>
+
+                            →
+
+                        </b>
+
+
+                    </a>
+
+
+
+                    <!-- SEARCH -->
+
+                    <a
+                        href="{{ url_for('search_snippets') }}"
+                        class="quick-action">
+
+
+                        <div class="quick-icon blue">
+
+                            ⌕
+
+                        </div>
+
+
+                        <div>
+
+
+                            <strong>
+
+                                Search snippets
+
+                            </strong>
+
+
+                            <span>
+
+                                Find saved code
+
+                            </span>
+
+
+                        </div>
+
+
+                        <b>
+
+                            →
+
+                        </b>
+
+
+                    </a>
+
+
+
+                    <!-- TAGS -->
+
+                    <a
+                        href="{{ url_for('tags') }}"
+                        class="quick-action">
+
+
+                        <div class="quick-icon green">
+
+                            #
+
+                        </div>
+
+
+                        <div>
+
+
+                            <strong>
+
+                                Browse tags
+
+                            </strong>
+
+
+                            <span>
+
+                                Explore categories
+
+                            </span>
+
+
+                        </div>
+
+
+                        <b>
+
+                            →
+
+                        </b>
+
+
+                    </a>
+
+
+                </div>
+
+
+            </div>
+
+
+
+            <!-- ================================
+                 POPULAR LANGUAGES
+            ================================= -->
+
+            <div class="panel languages-panel">
+
+
+                <div class="panel-header">
+
+
+                    <div>
+
+
+                        <h2>
+
+                            Popular languages
+
+                        </h2>
+
+
+                        <p>
+
+                            Organize snippets by language
+
+                        </p>
+
+
+                    </div>
+
+
+                </div>
+
+
+
+                <!-- DYNAMIC LANGUAGE COUNTS -->
+
+                <div class="languages">
+
+
+                    {% for language in popular_languages %}
+
+
+                        <a
+                            href="{{ url_for('search_snippets', q=language['name']) }}"
+                            class="language">
+
+
+                            <span
+                                class="language-dot
+                                {% if language['name'] == 'Python' %}
+                                    python
+                                {% elif language['name'] == 'JavaScript' %}
+                                    javascript
+                                {% elif language['name'] == 'Java' %}
+                                    java
+                                {% elif language['name'] == 'C++' %}
+                                    cpp
+                                {% elif language['name'] == 'SQL' %}
+                                    sql
+                                {% endif %}">
+                            </span>
+
+
+                            <span>
+
+                                {{ language['name'] }}
+
+                            </span>
+
+
+                            <b>
+
+                                {{ language['count'] }}
+
+                            </b>
+
+
+                        </a>
+
+
+                    {% endfor %}
+
+
+                </div>
+
+
+            </div>
+
+
+        </section>
+
+
+    </main>
+
+
+</div>
+
+
+</body>
+
+</html>

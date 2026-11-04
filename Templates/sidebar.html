@@ -1,0 +1,148 @@
+<aside class="sidebar">
+
+    <!-- BRAND -->
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            &lt;/&gt;
+        </div>
+
+        <div>
+            <h2>Code Snippet Vault</h2>
+            <span>Developer Workspace</span>
+        </div>
+
+    </div>
+
+
+    <!-- WORKSPACE -->
+
+    <div class="menu-section">
+
+        <div class="menu-title">
+            WORKSPACE
+        </div>
+
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="menu-item {% if request.endpoint == 'dashboard' %}active{% endif %}">
+
+            <span>⌂</span>
+            Dashboard
+
+        </a>
+
+
+        <a
+            href="{{ url_for('add_snippet') }}"
+            class="menu-item {% if request.endpoint == 'add_snippet' %}active{% endif %}">
+
+            <span>＋</span>
+            Add Snippet
+
+        </a>
+
+
+        <a
+            href="{{ url_for('all_snippets') }}"
+            class="menu-item {% if request.endpoint == 'all_snippets' %}active{% endif %}">
+
+            <span>▣</span>
+            All Snippets
+
+        </a>
+
+
+        <a
+            href="{{ url_for('search_snippets') }}"
+            class="menu-item {% if request.endpoint == 'search_snippets' %}active{% endif %}">
+
+            <span>⌕</span>
+            Search
+
+        </a>
+
+    </div>
+
+
+    <!-- ORGANIZE -->
+
+    <div class="menu-section">
+
+        <div class="menu-title">
+            ORGANIZE
+        </div>
+
+
+        <a
+            href="{{ url_for('languages') }}"
+            class="menu-item {% if request.endpoint == 'languages' %}active{% endif %}">
+
+            <span>◇</span>
+            Languages
+
+        </a>
+
+
+        <a
+            href="{{ url_for('tags') }}"
+            class="menu-item {% if request.endpoint == 'tags' %}active{% endif %}">
+
+            <span>#</span>
+            Tags
+
+        </a>
+
+    </div>
+
+
+    <!-- BOTTOM -->
+
+    <div class="sidebar-bottom">
+
+
+        <a
+    href="{{ url_for('settings') }}"
+    class="menu-item {% if request.endpoint == 'settings' %}active{% endif %}">
+
+    <span>⚙</span>
+    Settings
+
+</a>
+
+
+        <a
+            href="{{ url_for('logout') }}"
+            class="menu-item">
+
+            <span>↪</span>
+            Logout
+
+        </a>
+
+
+        <div class="profile">
+
+            <div class="profile-avatar">
+                {{ user_name[0].upper() }}
+            </div>
+
+            <div>
+
+                <strong>
+                    {{ user_name }}
+                </strong>
+
+                <small>
+                    Snippet Manager
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</aside>
