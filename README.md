@@ -1,4 +1,4 @@
-# CodeSnippetVault 💻
+# CodeSnippetVault 
 
 A centralized, responsive web platform for developers to organize, search, and manage reusable code snippets across multiple programming languages.
 
@@ -9,7 +9,7 @@ A centralized, responsive web platform for developers to organize, search, and m
 
 ---
 
-## 🚀 Features
+## Features
 
 - **User Authentication:** Secure registration and login flow utilizing hashed credentials (`Werkzeug`).
 - **Snippet Management (CRUD):** Create, view, edit, and delete code snippets with syntax tagging and language metadata.
@@ -20,7 +20,7 @@ A centralized, responsive web platform for developers to organize, search, and m
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 CodeSnippetVault/
@@ -46,7 +46,7 @@ CodeSnippetVault/
 
 ---
 
-## 🛠️ Tech Stack
+## Tech Stack
 
 - **Backend:** Python (Flask)
 - **Database:** SQLite3
@@ -55,7 +55,7 @@ CodeSnippetVault/
 
 ---
 
-## ⚡ Getting Started
+## Getting Started
 
 ### Prerequisites
 
@@ -96,13 +96,13 @@ CodeSnippetVault/
 
 ---
 
-## 👤 Author
+## Author
 
 **Priyanshi Panja**
 - GitHub: [@priyanshipanja](https://github.com/priyanshipanja)
 
 ---
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
