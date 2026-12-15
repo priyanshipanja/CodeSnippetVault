@@ -1,4 +1,4 @@
-# CodeSnippetVault 
+# Code Snippet Vault 
 
 A centralized, responsive web platform for developers to organize, search, and manage reusable code snippets across multiple programming languages.
 
